@@ -2,7 +2,7 @@ import rospy
 from clover import srv
 from std_srvs.srv import Trigger
 import math
-
+f = file_write = open('output.txt', 'a')
 
 rospy.init_node('flight')
 
@@ -15,13 +15,27 @@ set_attitude = rospy.ServiceProxy('set_attitude', srv.SetAttitude)
 set_rates = rospy.ServiceProxy('set_rates', srv.SetRates)
 land = rospy.ServiceProxy('land', Trigger)
 
+start = get_telemetry()
+print('Start point global position: lat={}, lon={}'.format(start.lat, start.lon))
 
-while True:
+ans = int(input('should I write a log txt file with coordinates? yes - 1, no - 2:   '))
+
+if ans == 1:
+    f.write("===========================\n")
+    f.write("start writing new data\n")
+    while ans == 1:
+
+        start = get_telemetry()
+        print('point global position: lat={}, lon={}'.format(start.lat, start.lon), file=f)
+        print('point global position: lat={}, lon={}'.format(start.lat, start.lon))
+        ans = int(input('would you remake GPS point? yes - 1, no - 2:   '))
+
+    f.close()
+    exit()
+
+
+while ans < 3:
 
     start = get_telemetry()
-    print('Start point global position: lat={}, lon={}'.format(start.lat, start.lon))
-    rospy.sleep(5)
-    print('please wait for 25 sec')
-    rospy.sleep(15)
-    print('please wait for 10 sec')
-    rospy.sleep(10)
+    print('point global position: lat={}, lon={}'.format(start.lat, start.lon))
+    ans = int(input('would you remake GPS point? yes - 1 or 2, no - 3+:   '))
